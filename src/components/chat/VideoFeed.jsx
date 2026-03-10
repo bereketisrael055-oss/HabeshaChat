@@ -20,7 +20,7 @@ export default function VideoFeed({ stream, label, isSelf, isCameraOff, isFullsc
             ref={videoRef}
             autoPlay
             playsInline
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover ${isSelf ? "scale-x-[-1]" : ""}`}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-zinc-900">
