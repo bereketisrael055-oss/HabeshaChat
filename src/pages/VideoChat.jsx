@@ -153,32 +153,46 @@ export default function VideoChat() {
     return <PermissionModal t={t} onGrant={requestPermissions} />;
   }
 
+  const isConnected = matchStatus === "connected";
+
   return (
-    <div className="fixed inset-0 bg-background flex flex-col">
-      {/* Main video area */}
-      <div className="relative flex-1 bg-secondary">
-        {/* Remote video (full screen) */}
-        <VideoFeed
-          stream={null}
-          label={matchedUser ? (matchedUser.user_email?.split("@")[0] || t.stranger) : t.stranger}
-          isSelf={false}
-          isCameraOff={matchStatus !== "connected"}
-        />
-
-        {/* Local video (picture-in-picture) */}
-        <VideoFeed
-          stream={localStream}
-          label={t.you}
-          isSelf={true}
-          isCameraOff={isCameraOff}
-        />
-
-        {/* Matchmaking overlay */}
-        {matchStatus !== "connected" && (
-          <MatchmakingOverlay status={matchStatus} t={t} />
+    <div className="fixed inset-0 bg-black flex flex-col">
+      <div className="relative flex-1">
+        {isConnected ? (
+          <>
+            {/* Remote video fullscreen when connected */}
+            <VideoFeed
+              stream={null}
+              label={matchedUser?.user_email?.split("@")[0] || t.stranger}
+              isSelf={false}
+              isFullscreen={true}
+              isCameraOff={false}
+            />
+            {/* Local video PiP in bottom-right corner (FaceTime style) */}
+            <VideoFeed
+              stream={localStream}
+              label={t.you}
+              isSelf={true}
+              isFullscreen={false}
+              isCameraOff={isCameraOff}
+            />
+          </>
+        ) : (
+          <>
+            {/* Local video fullscreen while searching */}
+            <VideoFeed
+              stream={localStream}
+              label={t.you}
+              isSelf={false}
+              isFullscreen={true}
+              isCameraOff={isCameraOff}
+            />
+            {/* Matchmaking overlay on top */}
+            <MatchmakingOverlay status={matchStatus} t={t} />
+          </>
         )}
 
-        {/* Controls */}
+        {/* Controls always visible */}
         <ChatControls
           isMuted={isMuted}
           isCameraOff={isCameraOff}
