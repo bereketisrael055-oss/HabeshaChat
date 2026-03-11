@@ -1,0 +1,32 @@
+{
+  "name": "MatchQueue",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user waiting for a match"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "waiting",
+        "matched",
+        "disconnected"
+      ],
+      "default": "waiting",
+      "description": "Current status in the queue"
+    },
+    "matched_with": {
+      "type": "string",
+      "description": "Email of the matched user"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for the match"
+    }
+  },
+  "required": [
+    "user_email",
+    "status"
+  ]
+}
